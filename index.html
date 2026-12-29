@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BazaarHub — Online Shopping in Pakistan</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#f4f4f6;color:#212121}
+a{text-decoration:none;color:inherit}.wrap{max-width:1200px;margin:0 auto;padding:0 12px}
+.topstrip{background:#fff;border-bottom:1px solid #eee;font-size:12px}.topstrip .wrap{display:flex;gap:18px;justify-content:flex-end;padding-top:6px;padding-bottom:6px;color:#555}.topstrip a:hover{color:#f85606}.demo-note{color:#f85606;font-weight:600}
+header{background:#f85606;color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.head{display:flex;align-items:center;gap:24px;padding-top:14px;padding-bottom:14px}
+.logo{font-size:28px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}.logo span{color:#ffe9dd}
+.search{flex:1;display:flex;background:#fff;border-radius:4px;overflow:hidden}.search input{flex:1;border:0;outline:0;padding:12px 14px;font-size:15px}.search button{border:0;background:#ffe1d2;color:#f85606;padding:0 22px;font-size:18px;cursor:pointer}
+.headlinks{display:flex;gap:18px;align-items:center;font-size:14px;font-weight:600;white-space:nowrap}
+.cartbtn{position:relative;background:none;border:0;color:#fff;font-size:15px;font-weight:700;cursor:pointer;padding:6px}
+.badge{position:absolute;top:-4px;right:-10px;background:#fff;color:#f85606;border-radius:50%;min-width:20px;height:20px;line-height:20px;font-size:12px;text-align:center;padding:0 4px}
+.catnav{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06)}.catnav .wrap{display:flex;gap:26px;overflow-x:auto;padding-top:11px;padding-bottom:11px;font-size:14px;white-space:nowrap}.catnav a:hover{color:#f85606}
+.hero{display:grid;grid-template-columns:3fr 1fr;gap:12px;margin-top:14px}
+.banner{position:relative;border-radius:8px;overflow:hidden;min-height:300px;background:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=80') center/cover}
+.banner:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(180,45,0,.88),rgba(248,86,6,.55) 55%,rgba(0,0,0,.05))}
+.banner-in{position:relative;color:#fff;padding:44px 40px;max-width:560px}.banner small{letter-spacing:3px;font-weight:700}.banner h1{font-size:52px;margin:8px 0}.banner p{font-size:17px;line-height:1.5}.shopnow{display:inline-block;background:#fff;color:#f85606;font-weight:800;padding:12px 30px;border-radius:4px;margin-top:10px}
+.promos{display:grid;gap:12px}.promo{background:#fff;border-radius:8px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}.promo b{color:#f85606;font-size:17px}.promo p{color:#666;font-size:13px;line-height:1.5;margin:6px 0 0}
+section.card{background:#fff;border-radius:8px;margin-top:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+h1,h2,h4{font-family:Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}h2{font-size:21px;margin:0 0 16px;font-weight:700}.flashhead{display:flex;align-items:center;gap:16px}.timer{background:#f85606;color:#fff;font-weight:800;padding:5px 12px;border-radius:4px;font-variant-numeric:tabular-nums}
+.cats{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.cat{text-align:center;font-size:13px}.cat img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}.cat span{display:block;margin-top:7px}.cat:hover span{color:#f85606}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.product{background:#fff;border:1px solid #eee;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}.product:hover{box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.pimg{position:relative}.pimg img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.off{position:absolute;top:8px;left:8px;background:#f85606;color:#fff;font-size:12px;font-weight:700;padding:3px 7px;border-radius:3px}
+.pbody{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}.pname{font-size:14px;line-height:1.35;min-height:38px}.price{color:#f85606;font-size:18px;font-weight:800}.old{color:#9e9e9e;font-size:12px;text-decoration:line-through}.rate{color:#faca51;font-size:13px}.rate span{color:#757575;font-size:12px}
+.add{margin-top:auto;background:#f85606;color:#fff;border:0;border-radius:4px;padding:9px;font-weight:700;cursor:pointer}.add:hover{background:#d94a04}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.trust div{background:#fff;border-radius:8px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}.trust b{display:block;margin-bottom:5px}.trust span{color:#666;font-size:13px}
+footer{background:#2e2e54;color:#cfd0e8;margin-top:26px;padding:36px 0 22px;font-size:13px}.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}footer h4{color:#fff;margin:0 0 12px;font-size:15px}footer a{display:block;margin:7px 0}footer a:hover{color:#fff}.fbot{border-top:1px solid #45457a;margin-top:24px;padding-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90;display:none}.overlay.open{display:block}
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100%;background:#fff;z-index:100;transition:right .25s;display:flex;flex-direction:column;box-shadow:-4px 0 24px rgba(0,0,0,.25)}.drawer.open{right:0}
+.dhead{background:#f85606;color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800}.dhead button{background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
+.ditems{flex:1;overflow-y:auto;padding:14px}.ditem{display:flex;gap:12px;border-bottom:1px solid #eee;padding:12px 0}.ditem img{width:72px;height:72px;object-fit:cover;border-radius:6px}.ditem .nm{font-size:14px;font-weight:600}.ditem .pr{color:#f85606;font-weight:800;margin-top:4px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}.qty button{width:26px;height:26px;border:1px solid #ddd;background:#fff;border-radius:4px;cursor:pointer;font-size:15px}.remove{margin-left:auto;background:none;border:0;color:#999;cursor:pointer;font-size:12px}
+.dfoot{border-top:1px solid #eee;padding:16px}.row{display:flex;justify-content:space-between;margin:7px 0;font-size:14px}.row.total{font-size:18px;font-weight:800}.row.total span:last-child{color:#f85606}
+.checkout{width:100%;background:#f85606;color:#fff;border:0;padding:14px;border-radius:4px;font-size:16px;font-weight:800;cursor:pointer;margin-top:10px}
+.empty{text-align:center;color:#777;padding:60px 20px}.empty button{background:#f85606;color:#fff;border:0;padding:11px 24px;border-radius:4px;font-weight:700;cursor:pointer}
+.msg{display:none;background:#fff3ec;color:#c24300;border:1px solid #ffd3ba;padding:10px;border-radius:4px;font-size:13px;margin-top:10px;text-align:center}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.cats{grid-template-columns:repeat(4,1fr)}.hero{grid-template-columns:1fr}.trust,.fgrid{grid-template-columns:repeat(2,1fr)}.head{flex-wrap:wrap;gap:12px}.search{order:3;flex-basis:100%}.banner h1{font-size:36px}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}.topstrip .wrap{justify-content:flex-start;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="topstrip"><div class="wrap"><a href="signup.html">Sell on BazaarHub</a><a href="contact.html">Help</a><a href="features.html">Track Order</a><span class="demo-note">Teaching demo — no real payments or passwords</span></div></div>
+<header><div class="wrap head">
+<a class="logo" href="index.html">Bazaar<span>Hub</span></a>
+<form class="search" onsubmit="return false"><input id="searchInput" type="search" placeholder="Search in BazaarHub" aria-label="Search in BazaarHub"><button aria-label="Search">&#128269;</button></form>
+<div class="headlinks"><a href="login.html">Login</a><a href="signup.html">Sign up</a><button class="cartbtn" id="cartOpen" aria-label="Open cart">Cart<span class="badge" id="cartCount">0</span></button></div>
+</div></header>
+<nav class="catnav"><div class="wrap"><a href="#cats">Mobiles</a><a href="#cats">Fashion</a><a href="#cats">Electronics</a><a href="#cats">Home &amp; Living</a><a href="#cats">Beauty</a><a href="#cats">Sports</a><a href="#cats">Groceries</a><a href="about.html">About</a><a href="features.html">Features</a><a href="services.html">Services</a><a href="contact.html">Contact us</a><a href="pricing.html">Pricing</a></div></nav>
+<main class="wrap">
+<div class="hero">
+<div class="banner"><div class="banner-in"><small>BIG BAZAAR SALE</small><h1>Up to 70% OFF</h1><p>Thousands of demo deals across mobiles, fashion, home and more — delivered to your doorstep anywhere in Pakistan.</p><a class="shopnow" href="#flash">Shop Now</a></div></div>
+<div class="promos"><div class="promo"><b>Free delivery demo</b><p>Free delivery on demo orders over Rs. 5,000, with live order tracking.</p></div><div class="promo"><b>Easy returns demo</b><p>Changed your mind? Try the full 7-day return and refund flow.</p></div></div>
+</div>
+<section class="card" id="cats"><h2>Shop by Category</h2><div class="cats" id="catGrid"></div></section>
+<section class="card" id="flash"><div class="flashhead"><h2>Flash Sale</h2><span>Ends in</span><span class="timer" id="timer">00:00:00</span></div><div class="grid" id="flashGrid" style="margin-top:16px"></div></section>
+<section class="card"><h2>Just For You</h2><div class="grid" id="productGrid"></div><p id="noResults" style="display:none;color:#777">No products match your search.</p></section>
+<div class="trust"><div><b>Fast delivery</b><span>Nationwide in 2–4 days</span></div><div><b>Secure payments</b><span>Demo checkout, no real charges</span></div><div><b>Easy returns</b><span>7-day return policy demo</span></div><div><b>24/7 support</b><span>We reply to every message</span></div></div>
+</main>
+<footer><div class="wrap"><div class="fgrid">
+<div><h4>Customer Care</h4><a href="contact.html">Help Center</a><a href="features.html">Track Order</a><a href="services.html">Returns &amp; Refunds</a><a href="contact.html">Contact us</a></div>
+<div><h4>About BazaarHub</h4><a href="about.html">About us</a><a href="features.html">Features</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a></div>
+<div><h4>Make Money With Us</h4><a href="signup.html">Sell on BazaarHub</a><a href="signup.html">Become a verified seller</a><a href="pricing.html">Marketplace plans</a><a href="upgrade.html">Make it dynamic</a></div>
+<div><h4>Payment &amp; Delivery</h4><p>Cash on delivery, bank transfer and wallet demos.</p><p>Delivery via TCS and Leopards demo partners.</p></div>
+</div><div class="fbot"><span>BazaarHub is a teaching demo. Demo products and prices only — no real payments or passwords.</span><span>© 2025 BazaarHub demo · <a href="index.html" style="display:inline">Home</a></span></div></div></footer>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+<div class="dhead"><span>Your Cart</span><button id="cartClose" aria-label="Close cart">×</button></div>
+<div class="ditems" id="cartItems"></div>
+<div class="dfoot" id="cartFoot">
+<div class="row"><span>Subtotal</span><span id="subTotal">Rs. 0</span></div>
+<div class="row"><span>Delivery</span><span id="deliveryFee">Rs. 0</span></div>
+<div class="row total"><span>Total</span><span id="grandTotal">Rs. 0</span></div>
+<button class="checkout" id="checkoutBtn">Checkout (Demo)</button>
+<div class="msg" id="checkoutMsg">Demo checkout — no real payment is taken.</div>
+</div></aside>
+<script>
+var IMG=function(id){return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=600&q=80'};
+var PRODUCTS=[
+{name:'Wireless Earbuds Pro with Charging Case',price:6499,old:8499,rating:4.6,sold:'1,203',img:'photo-1590658268037-6bf12165a8df',flash:1},
+{name:'Smart Watch Fit — Heart Rate & SpO2',price:8999,old:12999,rating:4.4,sold:'864',img:'photo-1546868871-7041f2a55e12',flash:1},
+{name:'Electric Blender 1.5L — Fruit Juicer Mixer',price:4470,old:5450,rating:4.5,sold:'512',img:'photo-1585515320310-259814833e62',flash:1},
+{name:'Cotton Bedsheet Set — King Size',price:5399,old:7200,rating:4.8,sold:'2,041',img:'photo-1522771739844-6a9f6d5f14af',flash:1},
+{name:'Lawn Shirt Unstitched — Summer Collection',price:3192,old:3990,rating:4.2,sold:'977',img:'photo-1521572163474-6864f9cf17ab',flash:1},
+{name:'Vitamin C Face Serum 30ml',price:1997,old:2350,rating:4.7,sold:'3,118',img:'photo-1620916566398-39f1143ab7be',flash:1},
+{name:'Smartphone 128GB — Dual SIM, 6.5 inch',price:39999,old:45499,rating:4.3,sold:'640',img:'photo-1511707171634-5f897ff02aa9'},
+{name:'Running Shoes — Lightweight Sports',price:3899,old:5999,rating:4.4,sold:'1,522',img:'photo-1542291026-7eec264c27ff'},
+{name:'Classic Wrist Watch — Leather Strap',price:2999,old:4999,rating:4.6,sold:'890',img:'photo-1524805444758-089113d48a6d'},
+{name:'Over-Ear Headphones — Deep Bass',price:4499,old:6249,rating:4.2,sold:'433',img:'photo-1505740420928-5e560c06d30e'},
+{name:'Embroidered Kurta — Premium Cotton',price:2499,old:3199,rating:4.5,sold:'1,110',img:'photo-1596755094514-f87e34085b2c'},
+{name:'Makeup Palette Set — 35 Shades',price:1749,old:2499,rating:4.8,sold:'2,360',img:'photo-1596462502278-27bfdc403348'},
+{name:'Electric Kettle 1.7L — Stainless Steel',price:2219,old:2999,rating:4.3,sold:'780',img:'photo-1594213114663-d94db9b17125'},
+{name:'Laptop Backpack 25L — Water Resistant',price:2679,old:3999,rating:4.4,sold:'1,005',img:'photo-1553062407-98eeb64c6a62'},
+{name:'LED Desk Lamp — Adjustable Arm',price:1949,old:2399,rating:4.1,sold:'356',img:'photo-1507473885765-e6ed057f782c'},
+{name:'Air Fryer 4L — Digital Touch Panel',price:10949,old:14999,rating:4.7,sold:'1,890',img:'photo-1626074353765-517a681e40be'},
+{name:'Yoga Mat 6mm — Anti-Slip with Strap',price:1549,old:2499,rating:4.5,sold:'940',img:'photo-1601925260368-ae2f83cf8b7f'},
+{name:'Premium Dry Fruits Basket 1kg',price:3449,old:3999,rating:4.6,sold:'512',img:'photo-1508061253366-f7da158b6d46'}];
+var CATS=[['Mobiles','photo-1511707171634-5f897ff02aa9'],['Fashion','photo-1521572163474-6864f9cf17ab'],['Electronics','photo-1505740420928-5e560c06d30e'],['Home','photo-1507473885765-e6ed057f782c'],['Beauty','photo-1596462502278-27bfdc403348'],['Sports','photo-1542291026-7eec264c27ff'],['Watches','photo-1524805444758-089113d48a6d'],['Groceries','photo-1508061253366-f7da158b6d46']];
+function rs(n){return 'Rs. '+n.toLocaleString('en-US')}
+function stars(r){var s='';for(var i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'☆';return s}
+function card(p,i){var off=Math.round((1-p.price/p.old)*100);return '<article class="product" data-name="'+p.name.toLowerCase()+'"><div class="pimg"><img src="'+IMG(p.img)+'" alt="'+p.name+'" loading="lazy"><span class="off">-'+off+'%</span></div><div class="pbody"><div class="pname">'+p.name+'</div><div class="price">'+rs(p.price)+'</div><div class="old">'+rs(p.old)+'</div><div class="rate">'+stars(p.rating)+' <span>'+p.rating+' · '+p.sold+' sold</span></div><button class="add" onclick="addToCart('+i+',this)">Add to Cart</button></div></article>'}
+document.getElementById('catGrid').innerHTML=CATS.map(function(c){return '<a class="cat" href="#flash"><img src="'+IMG(c[1])+'" alt="'+c[0]+'" loading="lazy"><span>'+c[0]+'</span></a>'}).join('');
+document.getElementById('flashGrid').innerHTML=PRODUCTS.map(function(p,i){return p.flash?card(p,i):''}).join('');
+document.getElementById('productGrid').innerHTML=PRODUCTS.map(function(p,i){return p.flash?'':card(p,i)}).join('');
+document.getElementById('searchInput').addEventListener('input',function(){var q=this.value.toLowerCase().trim();var any=false;document.querySelectorAll('.product').forEach(function(el){var show=!q||el.dataset.name.indexOf(q)>-1;el.style.display=show?'':'none';if(show)any=true});document.getElementById('noResults').style.display=any?'none':'block'});
+function tick(){var now=new Date();var end=new Date(now);end.setHours(23,59,59,999);var d=Math.max(0,end-now);var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);document.getElementById('timer').textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0')}).join(':')}
+tick();setInterval(tick,1000);
+var cart=[];try{cart=JSON.parse(localStorage.getItem('bazaarhub_cart')||'[]')}catch(e){cart=[]}
+function saveCart(){localStorage.setItem('bazaarhub_cart',JSON.stringify(cart))}
+function renderCart(){var count=0,sub=0;var box=document.getElementById('cartItems');
+if(!cart.length){box.innerHTML='<div class="empty"><p style="font-size:17px;font-weight:700;color:#333">Your cart is empty</p><p>Add some demo products to see them here.</p><button onclick="closeCart()">Continue Shopping</button></div>'}
+else{box.innerHTML=cart.map(function(it,i){count+=it.qty;sub+=it.price*it.qty;return '<div class="ditem"><img src="'+IMG(it.img)+'" alt="'+it.name+'"><div style="flex:1"><div class="nm">'+it.name+'</div><div class="pr">'+rs(it.price)+'</div><div class="qty"><button onclick="changeQty('+i+',-1)">−</button><span>'+it.qty+'</span><button onclick="changeQty('+i+',1)">+</button><button class="remove" onclick="removeItem('+i+')">Remove</button></div></div><div style="font-weight:700;font-size:13px">'+rs(it.price*it.qty)+'</div></div>'}).join('')}
+var delivery=sub===0?0:(sub>=5000?0:250);
+document.getElementById('cartCount').textContent=count;
+document.getElementById('subTotal').textContent=rs(sub);
+document.getElementById('deliveryFee').textContent=sub>0&&delivery===0?'FREE':rs(delivery);
+document.getElementById('grandTotal').textContent=rs(sub+delivery);}
+function addToCart(i,btn){var p=PRODUCTS[i];var found=cart.filter(function(it){return it.name===p.name})[0];if(found)found.qty++;else cart.push({name:p.name,price:p.price,img:p.img,qty:1});saveCart();renderCart();if(btn){var t=btn.textContent;btn.textContent='Added ✓';setTimeout(function(){btn.textContent=t},900)}}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);saveCart();renderCart()}
+function removeItem(i){cart.splice(i,1);saveCart();renderCart()}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');document.getElementById('overlay').classList.add('open')}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('overlay').classList.remove('open')}
+document.getElementById('cartOpen').addEventListener('click',openCart);
+document.getElementById('cartClose').addEventListener('click',closeCart);
+document.getElementById('overlay').addEventListener('click',closeCart);
+document.getElementById('checkoutBtn').addEventListener('click',function(){document.getElementById('checkoutMsg').style.display='block'});
+renderCart();
+</script>
+</body>
+</html>
