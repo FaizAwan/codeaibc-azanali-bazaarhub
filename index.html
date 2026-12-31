@@ -17,33 +17,82 @@ header{background:#f85606;color:#fff;position:sticky;top:0;z-index:50;box-shadow
 .cartbtn:hover{background:rgba(255,255,255,.28)}
 .badge{position:absolute;top:-6px;right:-8px;background:#fff;color:#f85606;font-weight:800;border-radius:50%;min-width:20px;height:20px;line-height:20px;text-align:center;font-size:12px;padding:0 4px}
 .catnav{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06)}.catnav .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:11px;padding-bottom:11px;font-size:14px;white-space:nowrap}.catnav a:hover{color:#f85606}
-.hero{display:grid;grid-template-columns:3fr 1fr;gap:12px;margin-top:14px}
-.banner{position:relative;border-radius:10px;overflow:hidden;min-height:320px;display:flex;align-items:center;background:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=80') center/cover}
-.banner:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(140,35,0,.92),rgba(248,86,6,.75) 55%,rgba(0,0,0,.25))}
-.banner-in{position:relative;color:#fff;padding:44px 40px;max-width:560px}.banner small{letter-spacing:3px;font-weight:700;color:#ffd9bd}.banner h1{font-size:50px;margin:8px 0;line-height:1.05}.banner p{font-size:16px;line-height:1.5;color:#ffe9dd}.shopnow{display:inline-block;background:#fff;color:#f85606;font-weight:800;padding:12px 32px;border-radius:6px;margin-top:10px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+/* ===== Animated hero carousel ===== */
+.hero{margin-top:14px}
+.slides{position:relative;border-radius:10px;overflow:hidden;min-height:320px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.slide{position:absolute;inset:0;opacity:0;transform:translateX(24px);transition:opacity .6s ease-out,transform .6s ease-out;display:flex;align-items:center;pointer-events:none}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.slide:before{content:'';position:absolute;inset:0}
+.slide .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.slide .shade{position:absolute;inset:0}
+.s1 .shade{background:linear-gradient(90deg,rgba(140,35,0,.92),rgba(248,86,6,.75) 55%,rgba(0,0,0,.25))}
+.s2 .shade{background:linear-gradient(90deg,rgba(10,40,70,.92),rgba(20,80,140,.7) 60%,rgba(0,0,0,.25))}
+.s3 .shade{background:linear-gradient(90deg,rgba(90,10,60,.92),rgba(190,40,90,.7) 60%,rgba(0,0,0,.25))}
+/* shine sweep */
+.slides:after{content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{left:-60%}75%,100%{left:130%}}
+.banner-in{position:relative;color:#fff;padding:44px 40px;max-width:560px}.banner-in small{letter-spacing:3px;font-weight:700;color:#ffd9bd}.banner-in h1{font-size:44px;margin:8px 0;line-height:1.08}.banner-in p{font-size:16px;line-height:1.5;color:#ffe9dd}
+.shopnow{display:inline-block;background:#fff;color:#f85606;font-weight:800;padding:12px 32px;border-radius:6px;margin-top:10px;box-shadow:0 4px 12px rgba(0,0,0,.2);position:relative;overflow:hidden}
 .shopnow:hover{background:#fff3ec}
-.promos{display:grid;gap:12px}
-.promo{position:relative;border-radius:10px;overflow:hidden;min-height:150px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.promo .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72))}
-.promo-in{position:relative;padding:16px;display:flex;flex-direction:column;gap:4px}
-.promo b{font-size:16px}.promo p{font-size:12.5px;margin:0;opacity:.92;line-height:1.45}
-.promo a{align-self:flex-start;background:#fff;color:#f85606;font-weight:800;font-size:12px;padding:7px 14px;border-radius:4px;margin-top:6px}
-.promo a:hover{background:#ffe1d2}
+.shopnow:after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(248,86,6,.25),transparent);transform:skewX(-18deg);transition:left .5s ease-out}
+.shopnow:hover:after{left:130%}
+/* floating offer badges */
+.fbadge{position:absolute;background:#fff;color:#f85606;font-weight:800;border-radius:999px;padding:10px 16px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:14px;animation:floaty 3.2s ease-in-out infinite;pointer-events:none}
+.fbadge small{display:block;font-size:10.5px;color:#757575;font-weight:600}
+.fb1{top:26px;right:60px}.fb2{bottom:34px;right:150px;animation-delay:1.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* dots + arrows */
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;gap:8px;justify-content:center;z-index:5}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer;padding:0}
+.dots button.on{background:#fff;transform:scale(1.25)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.32);color:#fff;border:0;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;z-index:5;display:grid;place-items:center}
+.arrow:hover{background:rgba(0,0,0,.55)}
+.prev{left:10px}.next{right:10px}
+/* ===== Offers marquee ===== */
+.marquee{background:#23233d;color:#ffd9bd;overflow:hidden;margin-top:12px;border-radius:8px;font-size:13.5px;font-weight:600}
+.mq-track{display:flex;gap:0;white-space:nowrap;width:max-content;animation:mq 26s linear infinite;padding:9px 0}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{padding:0 26px}.mq-track b{color:#fff}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ===== Deal of the Day ===== */
+.deal{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:center}
+.deal-img{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1}
+.deal-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease-out}
+.deal:hover .deal-img img{transform:scale(1.05)}
+.deal-img .off{top:12px;left:12px}
+.deal-info h3{margin:0 0 6px;font-size:22px}
+.deal-info p{color:#555;font-size:14px;margin:0 0 10px}
+.deal-price{font-size:28px;font-weight:800;color:#f85606}
+.deal-price s{color:#9e9e9e;font-size:15px;font-weight:500;margin-left:8px}
+.deal-cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.deal-cta .add{margin:0;padding:12px 30px;font-size:15px}
+/* ===== Filter chips ===== */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.chip{background:#fff;border:1.5px solid #ffd3ba;color:#c24300;font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .15s ease-out}
+.chip:hover,.chip.on{background:#f85606;border-color:#f85606;color:#fff}
 section.card{background:#fff;border-radius:10px;margin-top:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
 main h2{font-size:20px;margin:0 0 16px;font-weight:800;position:relative;padding-left:14px}
 main h2:before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:5px;background:#f85606;border-radius:4px}
-.flashhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.flashhead span{color:#757575;font-size:14px}.timer{background:#f85606;color:#fff;font-weight:800;padding:5px 12px;border-radius:4px;font-variant-numeric:tabular-nums}
+.flashhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.flashhead span{color:#757575;font-size:14px}
+.timer{background:#f85606;color:#fff;font-weight:800;padding:5px 12px;border-radius:4px;font-variant-numeric:tabular-nums;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(248,86,6,.45)}50%{box-shadow:0 0 0 7px rgba(248,86,6,0)}}
 .cats{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
-.cat{background:#fff;border:1px solid #eee;border-radius:8px;text-align:center;font-size:13px;font-weight:600;padding:8px 4px 10px;transition:transform .15s ease-out,box-shadow .15s ease-out}
-.cat img{width:calc(100% - 8px);aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;margin:0 auto 7px}
+.cat{background:#fff;border:1px solid #eee;border-radius:8px;text-align:center;font-size:13px;font-weight:600;padding:8px 4px 10px;overflow:hidden;transition:transform .15s ease-out,box-shadow .15s ease-out}
+.cat img{width:calc(100% - 8px);aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;margin:0 auto 7px;transition:transform .3s ease-out}
 .cat span{display:block;color:#424242}
 .cat:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(0,0,0,.14)}
+.cat:hover img{transform:scale(1.08)}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .product{background:#fff;border:1px solid #eee;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s ease-out,box-shadow .18s ease-out}
-.product:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.16)}
-.pimg{position:relative}.pimg img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f0f0f0}
-.off{position:absolute;top:8px;left:8px;background:#f85606;color:#fff;font-size:12px;font-weight:800;padding:3px 7px;border-radius:4px}
+.product:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(0,0,0,.18)}
+.pimg{position:relative;overflow:hidden}.pimg img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f0f0f0;transition:transform .4s ease-out}
+.product:hover .pimg img{transform:scale(1.07)}
+.off{position:absolute;top:8px;left:8px;background:#f85606;color:#fff;font-size:12px;font-weight:800;padding:3px 7px;border-radius:4px;z-index:2}
+.best{position:absolute;top:8px;right:8px;background:#23233d;color:#ffd9bd;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:.5px;z-index:2}
+.fdel{position:absolute;bottom:8px;left:8px;background:#fff;color:#0e8f8f;border:1px solid #bfe6e6;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:4px;z-index:2}
+.quick{position:absolute;left:8px;right:8px;bottom:8px;background:#23233d;color:#fff;border:0;border-radius:5px;padding:8px;font-weight:700;font-size:12.5px;cursor:pointer;opacity:0;transform:translateY(8px);transition:all .2s ease-out;z-index:2}
+.product:hover .quick{opacity:1;transform:none}
+.quick:hover{background:#f85606}
 .pbody{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
 .pname{font-size:13.5px;line-height:1.35;color:#212121;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
 .price{color:#f85606;font-size:17px;font-weight:800}
@@ -88,9 +137,17 @@ footer a:hover{color:#fff}
 .cmsg{display:none;background:#fff3ec;color:#c24300;border:1px solid #ffd3ba;padding:10px;border-radius:6px;font-size:13px;margin-top:10px;text-align:center}
 .empty{text-align:center;color:#777;padding:60px 20px}
 .empty button{background:#f85606;color:#fff;border:0;padding:11px 26px;border-radius:6px;font-weight:700;cursor:pointer;margin-top:10px}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}.cats{grid-template-columns:repeat(5,1fr)}}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.promos{grid-template-columns:1fr 1fr}.trust,.fgrid{grid-template-columns:repeat(2,1fr)}.head{flex-wrap:wrap;gap:10px}.search{order:3;flex-basis:100%}.banner h1{font-size:34px}.banner{min-height:240px}}
-@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}.promos{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.topstrip .wrap{justify-content:flex-start;overflow-x:auto;white-space:nowrap}.headlinks{gap:10px;font-size:13px}}
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease-out,transform .55s ease-out}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}.cats{grid-template-columns:repeat(5,1fr)}.deal{grid-template-columns:260px 1fr}}
+@media(max-width:900px){.promos{grid-template-columns:1fr 1fr}.trust,.fgrid{grid-template-columns:repeat(2,1fr)}.head{flex-wrap:wrap;gap:10px}.search{order:3;flex-basis:100%}.banner-in h1{font-size:32px}.slides{min-height:250px}.banner-in{padding:28px 22px}.fbadge{display:none}.deal{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}.promos{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.topstrip .wrap{justify-content:flex-start;overflow-x:auto;white-space:nowrap}.headlinks{gap:10px;font-size:13px}.arrow{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .slides:after,.fbadge,.timer,.mq-track{animation:none!important}
+  .slide,.reveal,.pimg img,.cat img,.product,.deal-img img{transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -102,17 +159,44 @@ footer a:hover{color:#fff}
 </div></header>
 <nav class="catnav" aria-label="Categories and pages"><div class="wrap"><a href="#cats">Mobiles</a><a href="#cats">Fashion</a><a href="#cats">Electronics</a><a href="#cats">Home &amp; Living</a><a href="#cats">Beauty</a><a href="#cats">Sports</a><a href="#cats">Groceries</a><a href="about.html">About</a><a href="features.html">Features</a><a href="services.html">Services</a><a href="contact.html">Contact us</a><a href="pricing.html">Pricing</a></div></nav>
 <main class="wrap">
+<!-- Animated hero: 3 auto-rotating sale banners -->
 <div class="hero">
-<div class="banner"><div class="banner-in"><small>BIG BAZAAR SALE</small><h1>Up to 70% OFF everything</h1><p>Thousands of demo deals across mobiles, fashion, home and groceries — delivered to your doorstep anywhere in Pakistan.</p><a class="shopnow" href="#flash">Shop Now</a></div></div>
-<div class="promos">
-<div class="promo"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Headphones on a table — electronics deals" loading="lazy"><div class="shade"></div><div class="promo-in"><b>Gadgets Fest</b><p>Up to 40% off audio and wearables.</p><a href="#flash">Shop Now</a></div></div>
-<div class="promo"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=600&q=80" alt="Fashion rail with clothes" loading="lazy"><div class="shade"></div><div class="promo-in"><b>Style Week</b><p>Flat 50% off fashion for all ages.</p><a href="#products">Shop Now</a></div></div>
+<div class="slides" id="slides" aria-label="Sale banners">
+  <div class="slide s1 on"><div class="bg" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=80')"></div><div class="shade"></div>
+    <div class="banner-in"><small>BIG BAZAAR SALE</small><h1>Up to 70% OFF everything</h1><p>Thousands of demo deals across mobiles, fashion, home and groceries — delivered to your doorstep anywhere in Pakistan.</p><a class="shopnow" href="#flash">Shop Now</a></div>
+    <div class="fbadge fb1">-70%<small>MEGA DEALS</small></div><div class="fbadge fb2">Free Delivery<small>OVER RS. 5,000</small></div></div>
+  <div class="slide s2"><div class="bg" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=80')"></div><div class="shade"></div>
+    <div class="banner-in"><small>GADGETS FEST</small><h1>Electronics up to 40% off</h1><p>Earbuds, smart watches, keyboards and cameras — top-rated tech at demo prices.</p><a class="shopnow" href="#flash">Shop Now</a></div>
+    <div class="fbadge fb1">-40%<small>AUDIO &amp; TECH</small></div><div class="fbadge fb2">New Arrivals<small>EVERY WEEK</small></div></div>
+  <div class="slide s3"><div class="bg" style="background-image:url('https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1400&q=80')"></div><div class="shade"></div>
+    <div class="banner-in"><small>STYLE WEEK</small><h1>Fashion flat 50% off</h1><p>Lawn suits, jackets, shoes and bags for the whole family — fresh styles daily.</p><a class="shopnow" href="#products">Shop Now</a></div>
+    <div class="fbadge fb1">-50%<small>ALL FASHION</small></div><div class="fbadge fb2">7-Day Returns<small>EASY &amp; FREE</small></div></div>
+  <button class="arrow prev" id="prevSlide" aria-label="Previous banner">&#10094;</button>
+  <button class="arrow next" id="nextSlide" aria-label="Next banner">&#10095;</button>
+  <div class="dots" id="dots" role="tablist" aria-label="Banner selector"></div>
 </div>
 </div>
-<section class="card" id="cats"><h2>Shop by Category</h2><div class="cats" id="catGrid"></div></section>
-<section class="card" id="flash"><div class="flashhead"><h2>Flash Sale</h2><span>Ends in</span><span class="timer" id="timer">00:00:00</span></div><div class="grid" id="flashGrid" style="margin-top:16px"></div></section>
-<section class="card" id="products"><h2>Just For You</h2><div class="grid" id="productGrid" style="margin-top:4px"></div><button class="loadmore" id="loadMoreBtn" type="button">Load More</button><p id="noResults" style="display:none;color:#777;text-align:center">No products match your search.</p></section>
-<div class="trust"><div><b>Fast delivery</b><span>Nationwide in 2–4 days</span></div><div><b>Secure payments</b><span>Demo checkout, no real charges</span></div><div><b>Easy returns</b><span>7-day return policy demo</span></div><div><b>24/7 support</b><span>We reply to every message</span></div></div>
+<!-- Offers marquee -->
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
+<!-- Deal of the Day -->
+<section class="card reveal" id="deal" style="margin-top:14px"><h2>Deal of the Day</h2><div class="deal">
+  <div class="deal-img"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80" alt="Wireless Earbuds Pro with charging case" loading="lazy"><span class="off">-24%</span></div>
+  <div class="deal-info">
+    <h3>Wireless Earbuds Pro with Charging Case</h3>
+    <p>Bluetooth 5.3, deep bass, 30-hour total battery with the charging case. Today's spotlight deal — ends when the Flash Sale timer hits zero.</p>
+    <div class="rate" style="font-size:15px">★★★★★ <span>4.6 · 1,203 sold</span></div>
+    <div class="deal-price" style="margin-top:8px">Rs. 6,499<s>Rs. 8,499</s></div>
+    <div class="soldbar" style="max-width:320px;margin-top:12px"><i style="width:78%"></i></div>
+    <div class="soldtxt">Sold: 78% — hurry, limited stock</div>
+    <div class="deal-cta"><button class="add" onclick="addToCart(0,this)">Add to Cart</button><span style="font-size:13px;color:#757575">Ends in <b id="dealTimer" style="color:#f85606;font-variant-numeric:tabular-nums">00:00:00</b></span></div>
+  </div>
+</div></section>
+<section class="card reveal" id="cats"><h2>Shop by Category</h2><div class="cats" id="catGrid"></div></section>
+<section class="card reveal" id="flash"><div class="flashhead"><h2>Flash Sale</h2><span>Ends in</span><span class="timer" id="timer">00:00:00</span></div><div class="grid" id="flashGrid" style="margin-top:16px"></div></section>
+<section class="card reveal" id="products"><h2>Just For You</h2>
+<div class="chips" id="chips" aria-label="Quick filters"></div>
+<div class="grid" id="productGrid" style="margin-top:12px"></div><button class="loadmore" id="loadMoreBtn" type="button">Load More</button><p id="noResults" style="display:none;color:#777;text-align:center">No products match your search.</p></section>
+<div class="trust reveal"><div><b>Fast delivery</b><span>Nationwide in 2–4 days</span></div><div><b>Secure payments</b><span>Demo checkout, no real charges</span></div><div><b>Easy returns</b><span>7-day return policy demo</span></div><div><b>24/7 support</b><span>We reply to every message</span></div></div>
 </main>
 <footer><div class="wrap"><div class="fgrid">
 <div><h4>Customer Care</h4><a href="contact.html">Help Center</a><a href="features.html">Track Order</a><a href="services.html">Returns &amp; Refunds</a><a href="contact.html">Contact us</a></div>
@@ -171,9 +255,13 @@ function rs(n){return 'Rs. '+n.toLocaleString('en-US')}
 function stars(r){var s='';for(var i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'☆';return s}
 function card(p,i,extra){
   var off=Math.round((1-p.price/p.old)*100);
+  var soldNum=parseInt(p.sold.replace(/,/g,''),10)||0;
+  var best=soldNum>=1200?'<span class="best">BESTSELLER</span>':'';
+  var fdel=p.price>=5000?'<span class="fdel">FREE DELIVERY</span>':'';
   var bar=p.flash?'<div class="soldbar"><i style="width:'+p.pct+'%"></i></div><div class="soldtxt">Sold: '+p.pct+'%</div>':'';
   return '<article class="product'+(extra?' extra':'')+'" data-name="'+p.name.toLowerCase()+'">'+
-  '<div class="pimg"><img src="'+IMG(p.img)+'" alt="'+p.name+'" loading="lazy"><span class="off">-'+off+'%</span></div>'+
+  '<div class="pimg"><img src="'+IMG(p.img)+'" alt="'+p.name+'" loading="lazy"><span class="off">-'+off+'%</span>'+best+fdel+
+  '<button class="quick" onclick="addToCart('+i+',this)" aria-label="Quick add '+p.name+' to cart">+ Quick Add</button></div>'+
   '<div class="pbody"><div class="pname">'+p.name+'</div>'+
   '<div class="price">'+rs(p.price)+'<s class="old">'+rs(p.old)+'</s></div>'+
   '<div class="rate">'+stars(p.rating)+' <span>'+p.rating+' · '+p.sold+' sold</span></div>'+bar+
@@ -181,6 +269,29 @@ function card(p,i,extra){
 document.getElementById('catGrid').innerHTML=CATS.map(function(c){return '<a class="cat" href="#flash"><img src="'+IMG(c[1])+'" alt="'+c[0]+' category" loading="lazy"><span>'+c[0]+'</span></a>'}).join('');
 document.getElementById('flashGrid').innerHTML=PRODUCTS.map(function(p,i){return p.flash?card(p,i,false):''}).join('');
 document.getElementById('productGrid').innerHTML=PRODUCTS.map(function(p,i){return p.flash?'':card(p,i,false)}).join('');
+/* Hero carousel: auto-rotate every 4s, dots + arrows, pause on hover */
+var slides=document.querySelectorAll('#slides .slide'),cur=0,timer=null;
+var dotsBox=document.getElementById('dots');
+slides.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Banner '+(i+1));if(i===0)b.classList.add('on');b.addEventListener('click',function(){go(i);restart()});dotsBox.appendChild(b)});
+var dots=dotsBox.querySelectorAll('button');
+function go(i){slides[cur].classList.remove('on');dots[cur].classList.remove('on');cur=(i+slides.length)%slides.length;slides[cur].classList.add('on');dots[cur].classList.add('on')}
+function restart(){clearInterval(timer);timer=setInterval(function(){go(cur+1)},4000)}
+document.getElementById('nextSlide').addEventListener('click',function(){go(cur+1);restart()});
+document.getElementById('prevSlide').addEventListener('click',function(){go(cur-1);restart()});
+var slidesBox=document.getElementById('slides');
+slidesBox.addEventListener('mouseenter',function(){clearInterval(timer)});
+slidesBox.addEventListener('mouseleave',restart);
+restart();
+/* Offers marquee (content duplicated once for a seamless loop) */
+var offers='<b>Free delivery</b> over Rs. 5,000 • <b>Flash Sale</b> up to 70% off • <b>Easy 7-day</b> returns • <b>COD available</b> nationwide • <b>New deals</b> every day • ';
+document.getElementById('mqTrack').innerHTML='<span>'+offers+'</span><span>'+offers+'</span>';
+/* Filter chips: fill the search box and reuse the existing live search */
+var CHIPS=['All','earbuds','watch','shoes','perfume','keyboard','jacket','camera','sofa','serum','speaker'];
+var chipsBox=document.getElementById('chips');
+CHIPS.forEach(function(c,idx){var b=document.createElement('button');b.type='button';b.className='chip'+(idx===0?' on':'');b.textContent=c==='All'?'All':c.charAt(0).toUpperCase()+c.slice(1);
+b.addEventListener('click',function(){var inp=document.getElementById('searchInput');inp.value=c==='All'?'':c;inp.dispatchEvent(new Event('input'));inp.focus();
+chipsBox.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on')});
+chipsBox.appendChild(b)});
 /* Load More: hide the last 12 "Just For You" cards until revealed */
 var shownAll=false;
 var extras=document.querySelectorAll('#productGrid .product');
@@ -207,9 +318,14 @@ document.getElementById('searchInput').addEventListener('input',function(){
   lmBtn.style.display=(q||shownAll)?'none':'block';
   document.getElementById('noResults').style.display=any?'none':'block';
 });
-/* Countdown to midnight */
-function tick(){var now=new Date();var end=new Date(now);end.setHours(23,59,59,999);var d=Math.max(0,end-now);var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);document.getElementById('timer').textContent=[h,m,s].map(function(x){return String(x).padStart(2,'0')}).join(':')}
+/* Countdown to midnight (Flash Sale + Deal of the Day share it) */
+function tick(){var now=new Date();var end=new Date(now);end.setHours(23,59,59,999);var d=Math.max(0,end-now);var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);var t=[h,m,s].map(function(x){return String(x).padStart(2,'0')}).join(':');document.getElementById('timer').textContent=t;document.getElementById('dealTimer').textContent=t}
 tick();setInterval(tick,1000);
+/* Scroll reveal (skipped entirely when reduced motion is preferred) */
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})}
 /* Cart drawer with localStorage persistence */
 var cart=[];try{cart=JSON.parse(localStorage.getItem('bazaarhub_cart')||'[]')}catch(e){cart=[]}
 function saveCart(){try{localStorage.setItem('bazaarhub_cart',JSON.stringify(cart))}catch(e){}}
@@ -223,7 +339,6 @@ function renderCart(){
   document.getElementById('subTotal').textContent=rs(sub);
   document.getElementById('deliveryFee').textContent=sub>0&&delivery===0?'FREE':rs(delivery);
   document.getElementById('grandTotal').textContent=rs(sub+delivery);}
-function rs(n){return 'Rs. '+n.toLocaleString('en-US')}
 function addToCart(i,btn){
   var p=PRODUCTS[i],found=null;
   for(var k=0;k<cart.length;k++)if(cart[k].name===p.name)found=cart[k];
