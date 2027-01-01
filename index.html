@@ -16,7 +16,7 @@ header{background:#f85606;color:#fff;position:sticky;top:0;z-index:50;box-shadow
 .cartbtn{position:relative;background:rgba(255,255,255,.16);border:0;color:#fff;font-size:14px;font-weight:700;cursor:pointer;padding:8px 16px;border-radius:999px}
 .cartbtn:hover{background:rgba(255,255,255,.28)}
 .badge{position:absolute;top:-6px;right:-8px;background:#fff;color:#f85606;font-weight:800;border-radius:50%;min-width:20px;height:20px;line-height:20px;text-align:center;font-size:12px;padding:0 4px}
-.catnav{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06)}.catnav .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:11px;padding-bottom:11px;font-size:14px;white-space:nowrap}.catnav a:hover{color:#f85606}
+.catnav{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.06)}.catnav .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:11px;padding-bottom:11px;font-size:14px;white-space:nowrap}.catnav a{cursor:pointer}.catnav a:hover{color:#f85606}
 /* ===== Animated hero carousel ===== */
 .hero{margin-top:14px}
 .slides{position:relative;border-radius:10px;overflow:hidden;min-height:320px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
@@ -76,6 +76,7 @@ main h2:before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:5px;
 .flashhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.flashhead span{color:#757575;font-size:14px}
 .timer{background:#f85606;color:#fff;font-weight:800;padding:5px 12px;border-radius:4px;font-variant-numeric:tabular-nums;animation:pulse 1s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(248,86,6,.45)}50%{box-shadow:0 0 0 7px rgba(248,86,6,0)}}
+.countline{color:#f85606;font-weight:800;font-size:13px;margin:0 0 10px}
 .cats{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}
 .cat{background:#fff;border:1px solid #eee;border-radius:8px;text-align:center;font-size:13px;font-weight:600;padding:8px 4px 10px;overflow:hidden;transition:transform .15s ease-out,box-shadow .15s ease-out}
 .cat img{width:calc(100% - 8px);aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;margin:0 auto 7px;transition:transform .3s ease-out}
@@ -90,6 +91,7 @@ main h2:before{content:'';position:absolute;left:0;top:3px;bottom:3px;width:5px;
 .off{position:absolute;top:8px;left:8px;background:#f85606;color:#fff;font-size:12px;font-weight:800;padding:3px 7px;border-radius:4px;z-index:2}
 .best{position:absolute;top:8px;right:8px;background:#23233d;color:#ffd9bd;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:.5px;z-index:2}
 .fdel{position:absolute;bottom:8px;left:8px;background:#fff;color:#0e8f8f;border:1px solid #bfe6e6;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:4px;z-index:2}
+.ctag{position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,.95);color:#c24300;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;z-index:2}
 .quick{position:absolute;left:8px;right:8px;bottom:8px;background:#23233d;color:#fff;border:0;border-radius:5px;padding:8px;font-weight:700;font-size:12.5px;cursor:pointer;opacity:0;transform:translateY(8px);transition:all .2s ease-out;z-index:2}
 .product:hover .quick{opacity:1;transform:none}
 .quick:hover{background:#f85606}
@@ -157,7 +159,9 @@ footer a:hover{color:#fff}
 <form class="search" onsubmit="return false"><input id="searchInput" type="search" placeholder="Search in BazaarHub" aria-label="Search in BazaarHub"><button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button></form>
 <div class="headlinks"><a href="login.html">Login</a><a href="signup.html">Sign up</a><button class="cartbtn" id="cartOpen" aria-label="Open cart">Cart<span class="badge" id="cartCount">0</span></button></div>
 </div></header>
-<nav class="catnav" aria-label="Categories and pages"><div class="wrap"><a href="#cats">Mobiles</a><a href="#cats">Fashion</a><a href="#cats">Electronics</a><a href="#cats">Home &amp; Living</a><a href="#cats">Beauty</a><a href="#cats">Sports</a><a href="#cats">Groceries</a><a href="about.html">About</a><a href="features.html">Features</a><a href="services.html">Services</a><a href="contact.html">Contact us</a><a href="pricing.html">Pricing</a></div></nav>
+<nav class="catnav" aria-label="Categories and pages"><div class="wrap">
+<a data-cat="Mobiles">Mobiles</a><a data-cat="Fashion">Fashion</a><a data-cat="Electronics">Electronics</a><a data-cat="Home &amp; Living">Home &amp; Living</a><a data-cat="Beauty">Beauty</a><a data-cat="Sports">Sports</a><a data-cat="Groceries">Groceries</a><a data-cat="Shoes">Shoes</a><a data-cat="Watches">Watches</a><a data-cat="Bags">Bags</a>
+<a href="about.html">About</a><a href="features.html">Features</a><a href="services.html">Services</a><a href="contact.html">Contact us</a><a href="pricing.html">Pricing</a></div></nav>
 <main class="wrap">
 <!-- Animated hero: 3 auto-rotating sale banners -->
 <div class="hero">
@@ -194,6 +198,7 @@ footer a:hover{color:#fff}
 <section class="card reveal" id="cats"><h2>Shop by Category</h2><div class="cats" id="catGrid"></div></section>
 <section class="card reveal" id="flash"><div class="flashhead"><h2>Flash Sale</h2><span>Ends in</span><span class="timer" id="timer">00:00:00</span></div><div class="grid" id="flashGrid" style="margin-top:16px"></div></section>
 <section class="card reveal" id="products"><h2>Just For You</h2>
+<div class="countline" id="countLine" aria-live="polite"></div>
 <div class="chips" id="chips" aria-label="Quick filters"></div>
 <div class="grid" id="productGrid" style="margin-top:12px"></div><button class="loadmore" id="loadMoreBtn" type="button">Load More</button><p id="noResults" style="display:none;color:#777;text-align:center">No products match your search.</p></section>
 <div class="trust reveal"><div><b>Fast delivery</b><span>Nationwide in 2–4 days</span></div><div><b>Secure payments</b><span>Demo checkout, no real charges</span></div><div><b>Easy returns</b><span>7-day return policy demo</span></div><div><b>24/7 support</b><span>We reply to every message</span></div></div>
@@ -217,58 +222,150 @@ footer a:hover{color:#fff}
 </div></aside>
 <script>
 var IMG=function(id){return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=600&q=80'};
-var PRODUCTS=[
-{name:'Wireless Earbuds Pro with Charging Case',price:6499,old:8499,rating:4.6,sold:'1,203',pct:78,img:'photo-1590658268037-6bf12165a8df',flash:1},
-{name:'Smart Watch Fit — Heart Rate and SpO2',price:8999,old:12999,rating:4.4,sold:'864',pct:55,img:'photo-1546868871-7041f2a55e12',flash:1},
-{name:'Non-stick Wok 28cm with Glass Lid',price:4470,old:5450,rating:4.5,sold:'961',pct:62,img:'photo-1585515320310-259814833e62',flash:1},
-{name:'Cotton Bedsheet Set — King Size',price:5399,old:7200,rating:4.8,sold:'1,102',pct:84,img:'photo-1522771739844-6a9f6d5f14af',flash:1},
-{name:'Lawn Shirt Unstitched — Summer Collection',price:3192,old:3990,rating:4.2,sold:'977',pct:47,img:'photo-1521572163474-6864f9cf17ab',flash:1},
-{name:'Vitamin C Face Serum 30ml',price:1997,old:2350,rating:4.7,sold:'3,118',pct:91,img:'photo-1620916566398-39f1143ab7be',flash:1},
-{name:'Smartphone 128GB — Dual SIM, 6.5 inch',price:39999,old:45499,rating:4.3,sold:'640',img:'photo-1511707171634-5f897ff02aa9'},
-{name:'Running Shoes — Lightweight Sports',price:3899,old:5999,rating:4.4,sold:'1,522',img:'photo-1542291026-7eec264c27ff'},
-{name:'Classic Wrist Watch — Leather Strap',price:2999,old:4999,rating:4.6,sold:'890',img:'photo-1524805444758-089113d48a6d'},
-{name:'Over-Ear Headphones — Deep Bass',price:4499,old:6249,rating:4.2,sold:'1,105',img:'photo-1505740420928-5e560c06d30e'},
-{name:'Embroidered Kurta — Premium Cotton',price:2499,old:3199,rating:4.5,sold:'1,110',img:'photo-1596755094514-f87e34085b2c'},
-{name:'Makeup Palette Set — 35 Shades',price:1749,old:2499,rating:4.8,sold:'2,360',img:'photo-1596462502278-27bfdc403348'},
-{name:'Electric Kettle 1.7L — Stainless Steel',price:2219,old:2999,rating:4.3,sold:'780',img:'photo-1594213114663-d94db9b17125'},
-{name:'Laptop Backpack 25L — Water Resistant',price:2679,old:3999,rating:4.3,sold:'1,005',img:'photo-1553062407-98eeb64c6a62'},
-{name:'LED Desk Lamp — Adjustable Arm',price:1949,old:2399,rating:4.1,sold:'356',img:'photo-1534040385115-33dcb3acba5b'},
-{name:'Air Fryer 4L — Digital Touch Panel',price:10949,old:14999,rating:4.7,sold:'990',img:'photo-1626074353765-517a681e40be'},
-{name:'Yoga Mat 6mm — Anti-Slip with Strap',price:1549,old:2499,rating:4.5,sold:'2,044',img:'photo-1601925260368-ae2f83cf8b7f'},
-{name:'Premium Dry Fruits Basket 1kg',price:3449,old:3999,rating:4.6,sold:'512',img:'photo-1508061253366-f7da158b6d46'},
-{name:'Aviator Sunglasses — UV400 Polarized',price:1899,old:2999,rating:4.3,sold:'670',img:'photo-1511499767150-a48a237f0083'},
-{name:'Perfume Eau de Parfum 100ml — Unisex',price:4599,old:5999,rating:4.6,sold:'430',img:'photo-1541643600914-78b084683601'},
-{name:'Wireless Gaming Mouse — RGB 7200 DPI',price:2899,old:3999,rating:4.4,sold:'815',img:'photo-1527814050087-3793815479db'},
-{name:'Mechanical Keyboard — RGB Backlit',price:7499,old:9999,rating:4.5,sold:'388',img:'photo-1587829741301-dc798b83add3'},
-{name:'Winter Puffer Jacket — Water Repellent',price:5499,old:8999,rating:4.4,sold:'560',img:'photo-1551028719-00167b16eac5'},
-{name:'Embroidered Lawn Dress — 3 Piece',price:2899,old:3999,rating:4.3,sold:'745',img:'photo-1595777457583-95e059d581b8'},
-{name:'Leather Tote Handbag — Full Grain',price:3299,old:5499,rating:4.5,sold:'622',img:'photo-1584917865442-de89df76afd3'},
-{name:'3-Seater Fabric Sofa — Living Room',price:18999,old:24999,rating:4.6,sold:'210',img:'photo-1493663284031-b7e3aefcae8e'},
-{name:'Drip Coffee Maker 1.2L — Home Brewing',price:8999,old:11999,rating:4.4,sold:'305',img:'photo-1517668808822-9ebb02f2a0e6'},
-{name:'Rubber Dumbbell Set 10kg — Home Gym',price:4999,old:6999,rating:4.7,sold:'1,240',img:'photo-1571019613454-1cb2f99b2d8b'},
-{name:'Vitamin C Skincare Gift Set — 4 Pieces',price:3999,old:5499,rating:4.6,sold:'890',img:'photo-1556228720-195a672e8a03'},
-{name:'Building Blocks Toy Set — 500 Pieces',price:2499,old:3499,rating:4.8,sold:'1,460',img:'photo-1587654780291-39c9404d746b'},
-{name:'Mirrorless Camera 24MP — 4K Video',price:74999,old:89999,rating:4.7,sold:'165',img:'photo-1502920917128-1aa500764cbd'},
-{name:'Portable Bluetooth Speaker — 12h Battery',price:3299,old:4599,rating:4.4,sold:'1,335',img:'photo-1589003077984-894e133dabab'}];
 var CATS=[['Mobiles','photo-1511707171634-5f897ff02aa9'],['Fashion','photo-1521572163474-6864f9cf17ab'],['Electronics','photo-1505740420928-5e560c06d30e'],['Home & Living','photo-1534040385115-33dcb3acba5b'],['Beauty','photo-1596462502278-27bfdc403348'],['Sports','photo-1542291026-7eec264c27ff'],['Watches','photo-1524805444758-089113d48a6d'],['Groceries','photo-1508061253366-f7da158b6d46'],['Shoes','photo-1542291026-7eec264c27ff'],['Bags','photo-1548036328-c9fa89d128fa']];
+var FB={};CATS.forEach(function(c){FB[c[0]]=IMG(c[1])});
+/* 120 products — every category has exactly 12. All 32 original products keep their name/price/photo. */
+var PRODUCTS=[
+{name:'Wireless Earbuds Pro with Charging Case',price:6499,old:8499,rating:4.6,sold:'1,203',pct:78,img:'photo-1590658268037-6bf12165a8df',cat:'Electronics',flash:1},
+{name:'Smart Watch Fit — Heart Rate and SpO2',price:8999,old:12999,rating:4.4,sold:'864',pct:55,img:'photo-1546868871-7041f2a55e12',cat:'Watches',flash:1},
+{name:'Non-stick Wok 28cm with Glass Lid',price:4470,old:5450,rating:4.5,sold:'961',pct:62,img:'photo-1585515320310-259814833e62',cat:'Home & Living',flash:1},
+{name:'Cotton Bedsheet Set — King Size',price:5399,old:7200,rating:4.8,sold:'1,102',pct:84,img:'photo-1522771739844-6a9f6d5f14af',cat:'Home & Living',flash:1},
+{name:'Lawn Shirt Unstitched — Summer Collection',price:3192,old:3990,rating:4.2,sold:'977',pct:47,img:'photo-1521572163474-6864f9cf17ab',cat:'Fashion',flash:1},
+{name:'Vitamin C Face Serum 30ml',price:1997,old:2350,rating:4.7,sold:'3,118',pct:91,img:'photo-1620916566398-39f1143ab7be',cat:'Beauty',flash:1},
+{name:'Smartphone 128GB — Dual SIM, 6.5 inch',price:39999,old:45499,rating:4.3,sold:'640',img:'photo-1511707171634-5f897ff02aa9',cat:'Mobiles'},
+{name:'Running Shoes — Lightweight Sports',price:3899,old:5999,rating:4.4,sold:'1,522',img:'photo-1542291026-7eec264c27ff',cat:'Shoes'},
+{name:'Classic Wrist Watch — Leather Strap',price:2999,old:4999,rating:4.6,sold:'890',img:'photo-1524805444758-089113d48a6d',cat:'Watches'},
+{name:'Over-Ear Headphones — Deep Bass',price:4499,old:6249,rating:4.2,sold:'1,105',img:'photo-1505740420928-5e560c06d30e',cat:'Electronics'},
+{name:'Embroidered Kurta — Premium Cotton',price:2499,old:3199,rating:4.5,sold:'1,110',img:'photo-1596755094514-f87e34085b2c',cat:'Fashion'},
+{name:'Makeup Palette Set — 35 Shades',price:1749,old:2499,rating:4.8,sold:'2,360',img:'photo-1596462502278-27bfdc403348',cat:'Beauty'},
+{name:'Electric Kettle 1.7L — Stainless Steel',price:2219,old:2999,rating:4.3,sold:'780',img:'photo-1594213114663-d94db9b17125',cat:'Home & Living'},
+{name:'Laptop Backpack 25L — Water Resistant',price:2679,old:3999,rating:4.3,sold:'1,005',img:'photo-1553062407-98eeb64c6a62',cat:'Bags'},
+{name:'LED Desk Lamp — Adjustable Arm',price:1949,old:2399,rating:4.1,sold:'356',img:'photo-1534040385115-33dcb3acba5b',cat:'Home & Living'},
+{name:'Air Fryer 4L — Digital Touch Panel',price:10949,old:14999,rating:4.7,sold:'990',img:'photo-1626074353765-517a681e40be',cat:'Home & Living'},
+{name:'Yoga Mat 6mm — Anti-Slip with Strap',price:1549,old:2499,rating:4.5,sold:'2,044',img:'photo-1601925260368-ae2f83cf8b7f',cat:'Sports'},
+{name:'Premium Dry Fruits Basket 1kg',price:3449,old:3999,rating:4.6,sold:'512',img:'photo-1508061253366-f7da158b6d46',cat:'Groceries'},
+{name:'Aviator Sunglasses — UV400 Polarized',price:1899,old:2999,rating:4.3,sold:'670',img:'photo-1511499767150-a48a237f0083',cat:'Fashion'},
+{name:'Perfume Eau de Parfum 100ml — Unisex',price:4599,old:5999,rating:4.6,sold:'430',img:'photo-1541643600914-78b084683601',cat:'Beauty'},
+{name:'Wireless Gaming Mouse — RGB 7200 DPI',price:2899,old:3999,rating:4.4,sold:'815',img:'photo-1527814050087-3793815479db',cat:'Electronics'},
+{name:'Mechanical Keyboard — RGB Backlit',price:7499,old:9999,rating:4.5,sold:'388',img:'photo-1587829741301-dc798b83add3',cat:'Electronics'},
+{name:'Winter Puffer Jacket — Water Repellent',price:5499,old:8999,rating:4.4,sold:'560',img:'photo-1551028719-00167b16eac5',cat:'Fashion'},
+{name:'Embroidered Lawn Dress — 3 Piece',price:2899,old:3999,rating:4.3,sold:'745',img:'photo-1595777457583-95e059d581b8',cat:'Fashion'},
+{name:'Leather Tote Handbag — Full Grain',price:3299,old:5499,rating:4.5,sold:'622',img:'photo-1584917865442-de89df76afd3',cat:'Bags'},
+{name:'3-Seater Fabric Sofa — Living Room',price:18999,old:24999,rating:4.6,sold:'210',img:'photo-1493663284031-b7e3aefcae8e',cat:'Home & Living'},
+{name:'Drip Coffee Maker 1.2L — Home Brewing',price:8999,old:11999,rating:4.4,sold:'305',img:'photo-1517668808822-9ebb02f2a0e6',cat:'Home & Living'},
+{name:'Rubber Dumbbell Set 10kg — Home Gym',price:4999,old:6999,rating:4.7,sold:'1,240',img:'photo-1571019613454-1cb2f99b2d8b',cat:'Sports'},
+{name:'Vitamin C Skincare Gift Set — 4 Pieces',price:3999,old:5499,rating:4.6,sold:'890',img:'photo-1556228720-195a672e8a03',cat:'Beauty'},
+{name:'Building Blocks Toy Set — 500 Pieces',price:2499,old:3499,rating:4.8,sold:'1,460',img:'photo-1587654780291-39c9404d746b',cat:'Home & Living'},
+{name:'Mirrorless Camera 24MP — 4K Video',price:74999,old:89999,rating:4.7,sold:'165',img:'photo-1502920917128-1aa500764cbd',cat:'Electronics'},
+{name:'Portable Bluetooth Speaker — 12h Battery',price:3299,old:4599,rating:4.4,sold:'1,335',img:'photo-1589003077984-894e133dabab',cat:'Electronics'},
+{name:'Smartphone 256GB — 6.7 inch AMOLED',price:89999,old:99999,rating:4.4,sold:'412',img:'photo-1598327105666-5b89351aff97',cat:'Mobiles'},
+{name:'Budget Smartphone 64GB — 6.5 inch',price:24999,old:28999,rating:4.2,sold:'862',img:'photo-1592899677977-9c10ca588bbd',cat:'Mobiles'},
+{name:'Gaming Phone 12GB — 144Hz Display',price:129999,old:145999,rating:4.5,sold:'198',img:'photo-1567581935884-3349723552ca',cat:'Mobiles'},
+{name:'Foldable Smartphone 512GB — 7.6 inch',price:389999,old:429999,rating:4.6,sold:'87',img:'photo-1605236453806-6ff36851218e',cat:'Mobiles'},
+{name:'Smartphone 128GB — 108MP Camera',price:104999,old:119999,rating:4.3,sold:'326',img:'photo-1580910051074-3eb694886505',cat:'Mobiles'},
+{name:'Compact Phone 128GB — 5.8 inch',price:74999,old:84999,rating:4.4,sold:'244',img:'photo-1523206489230-c012c64b2b48',cat:'Mobiles'},
+{name:'5G Smartphone 256GB — 6.8 inch',price:119999,old:134999,rating:4.5,sold:'178',img:'photo-1565849904461-04a58ad377e0',cat:'Mobiles'},
+{name:'Rugged Smartphone 128GB — IP68',price:45999,old:52999,rating:4.2,sold:'156',img:'photo-1585060544844-3b78544e4cfe',cat:'Mobiles'},
+{name:'65W Fast Charger with USB-C Cable',price:2499,old:3199,rating:4.6,sold:'2,140',img:'photo-1609091839311-d5365f9ff1c5',cat:'Mobiles'},
+{name:'Wireless Power Bank 20000mAh',price:3499,old:4499,rating:4.4,sold:'1,820',img:'photo-1583863788434-e58a36330cf0',cat:'Mobiles'},
+{name:'Phone Case Silicone Set — 3 Pack',price:1299,old:1699,rating:4.3,sold:'3,050',img:'photo-1511367461989-f85a21fda167',cat:'Mobiles'},
+{name:'Slim Laptop 14 inch — 16GB RAM',price:189999,old:219999,rating:4.6,sold:'142',img:'photo-1517336714731-489689fd1ca8',cat:'Electronics'},
+{name:'Android Tablet 10.4 inch — 128GB',price:54999,old:64999,rating:4.3,sold:'238',img:'photo-1544244015-0df4b3ffc6b0',cat:'Electronics'},
+{name:'Smart TV 43 inch — 4K UHD',price:89999,old:109999,rating:4.5,sold:'167',img:'photo-1593784991095-a205069470b6',cat:'Electronics'},
+{name:'Game Console Controller — Wireless',price:15999,old:18999,rating:4.6,sold:'520',img:'photo-1606144042614-b2417e99c4e3',cat:'Electronics'},
+{name:'Camera Drone — 4K GPS, 30min Flight',price:89999,old:109999,rating:4.7,sold:'96',img:'photo-1473968512647-3e447244af8f',cat:'Electronics'},
+{name:'27 inch Monitor — 165Hz IPS',price:72999,old:84999,rating:4.5,sold:'118',img:'photo-1547394765-185e1e68f341',cat:'Electronics'},
+{name:'Slim Denim Jeans — Stretch Fit',price:2999,old:4299,rating:4.4,sold:'1,286',img:'photo-1542272604-787c3835535d',cat:'Fashion'},
+{name:'Cotton T-Shirt Pack — 3 Pieces',price:1899,old:2599,rating:4.3,sold:'2,410',img:'photo-1523381210434-271e8be1f52b',cat:'Fashion'},
+{name:'Fleece Hoodie — Winter Warm',price:2799,old:3999,rating:4.5,sold:'1,058',img:'photo-1556821840-3a63f95609a7',cat:'Fashion'},
+{name:'Denim Jacket — Classic Blue',price:4599,old:6499,rating:4.4,sold:'472',img:'photo-1576871337622-98d48d1cf531',cat:'Fashion'},
+{name:'Silk Saree — Party Wear',price:7499,old:9999,rating:4.6,sold:'288',img:'photo-1610030469983-98e550d6193c',cat:'Fashion'},
+{name:'Cotton Baseball Cap — Adjustable',price:899,old:1299,rating:4.2,sold:'1,690',img:'photo-1521369909029-2afed882baee',cat:'Fashion'},
+{name:'Pashmina Shawl — Soft Wool',price:3299,old:4499,rating:4.7,sold:'318',img:'photo-1571513722275-4b41940f54b8',cat:'Fashion'},
+{name:'City Sneakers — Street Style',price:4999,old:7299,rating:4.5,sold:'1,132',img:'photo-1595950653106-6c9ebd158ed4',cat:'Shoes'},
+{name:'Leather Sandals — Everyday Comfort',price:2299,old:3299,rating:4.3,sold:'980',img:'photo-1603487742131-4160ec999306',cat:'Shoes'},
+{name:'Winter Boots — Waterproof Lace-up',price:7499,old:9999,rating:4.6,sold:'264',img:'photo-1520639888713-7851133b1ed0',cat:'Shoes'},
+{name:'Party Heels — Block 3 inch',price:3999,old:5499,rating:4.4,sold:'612',img:'photo-1543163521-1bf539c55dd2',cat:'Shoes'},
+{name:'Office Loafers — Genuine Leather',price:5499,old:7499,rating:4.5,sold:'388',img:'photo-1614252235316-8c857d38b5f4',cat:'Shoes'},
+{name:'Formal Oxfords — Polished Finish',price:6499,old:8499,rating:4.5,sold:'296',img:'photo-1533867617858-e7b97e060509',cat:'Shoes'},
+{name:'Kids Sneakers — Light-up Soles',price:1999,old:2799,rating:4.6,sold:'1,844',img:'photo-1560769629-975ec94e6a86',cat:'Shoes'},
+{name:'Home Slippers — Memory Foam',price:1299,old:1799,rating:4.3,sold:'2,102',img:'photo-1608667508764-33cf0726b13a',cat:'Shoes'},
+{name:'Basketball Shoes — High Ankle',price:5999,old:8299,rating:4.4,sold:'508',img:'photo-1552346154-21d32810aba3',cat:'Shoes'},
+{name:'Hiking Boots — Trail Grip',price:8999,old:11499,rating:4.7,sold:'206',img:'photo-1542838132-92c53300491e',cat:'Shoes'},
+{name:'Ballet Flats — Soft Foldable',price:1799,old:2499,rating:4.2,sold:'766',img:'photo-1595341888016-a392ef81b7de',cat:'Shoes'},
+{name:'Canvas Espadrilles — Summer',price:1699,old:2399,rating:4.1,sold:'640',img:'photo-1603808033192-59d956c4a123',cat:'Shoes'},
+{name:'Automatic Watch — Steel Bracelet',price:14999,old:19999,rating:4.6,sold:'228',img:'photo-1523170335258-f5ed12044a64',cat:'Watches'},
+{name:'Dress Watch — Minimal Dial',price:5999,old:7999,rating:4.4,sold:'742',img:'photo-1524592094714-0f0654de203a',cat:'Watches'},
+{name:'Chronograph Watch — Steel Blue',price:8999,old:12999,rating:4.5,sold:'468',img:'photo-1547996160-81dfa63595aa',cat:'Watches'},
+{name:'Smartwatch Sports Band — GPS',price:6499,old:8999,rating:4.3,sold:'1,046',img:'photo-1522312346375-d1a52e2b99b3',cat:'Watches'},
+{name:'Digital Sports Watch — 50m Water',price:2299,old:3299,rating:4.2,sold:'1,590',img:'photo-1508057198894-247b23fe5bb8',cat:'Watches'},
+{name:'Pocket Watch — Antique Chain',price:3499,old:4999,rating:4.4,sold:'212',img:'photo-1548171915-e79a380a3a3b',cat:'Watches'},
+{name:'Kids Watch — Cartoon Strap',price:1499,old:1999,rating:4.5,sold:'2,236',img:'photo-1594534475808-b18fc33b045e',cat:'Watches'},
+{name:'Rose Gold Watch — Slim Mesh',price:4999,old:6999,rating:4.6,sold:'584',img:'photo-1587935751416-8d5e97b3cd6b',cat:'Watches'},
+{name:'Skeleton Watch — Mechanical',price:18999,old:24999,rating:4.7,sold:'148',img:'photo-1587836374828-4dbafa94cf0e',cat:'Watches'},
+{name:'Diver Watch — 200m Rotating Bezel',price:12499,old:15999,rating:4.5,sold:'268',img:'photo-1495856458575-d6d2736643f4',cat:'Watches'},
+{name:'Luxury Matte Lipstick — 12 Shades',price:1299,old:1899,rating:4.5,sold:'2,840',img:'photo-1586495777744-4413f21062fa',cat:'Beauty'},
+{name:'Sunscreen SPF 50 — PA++++',price:1599,old:2199,rating:4.6,sold:'1,930',img:'photo-1556228578-8c89e6adf883',cat:'Beauty'},
+{name:'Hair Dryer — 2000W Ionic',price:3299,old:4499,rating:4.4,sold:'886',img:'photo-1522338242992-e1a54906a8da',cat:'Beauty'},
+{name:'Nail Polish Set — 10 Colors',price:1499,old:1999,rating:4.3,sold:'1,712',img:'photo-1604654894610-df63bc536371',cat:'Beauty'},
+{name:'Night Face Cream — Vitamin E',price:1849,old:2499,rating:4.5,sold:'1,402',img:'photo-1612817288184-554f9e39d3ea',cat:'Beauty'},
+{name:'Makeup Brush Set — 12 Pieces',price:2199,old:2999,rating:4.6,sold:'1,258',img:'photo-1487412947147-5cebf100ffc2',cat:'Beauty'},
+{name:'Herbal Shampoo 500ml — Anti Hairfall',price:1199,old:1599,rating:4.4,sold:'1,640',img:'photo-1631730359585-38a4935cbec4',cat:'Beauty'},
+{name:'Smudge-proof Kajal — Deep Black',price:699,old:999,rating:4.5,sold:'3,410',img:'photo-1588514912908-8f5891714f8d',cat:'Beauty'},
+{name:'Wall Clock 14 inch — Silent Sweep',price:1699,old:2299,rating:4.3,sold:'528',img:'photo-1563861826100-9cb868fdbe1c',cat:'Home & Living'},
+{name:'Cushion Cover Set — 5 Pieces',price:1499,old:1999,rating:4.4,sold:'1,090',img:'photo-1584100936595-c0654b55a2e2',cat:'Home & Living'},
+{name:'Non-stick Cookware Set — 5 Pieces',price:7999,old:10999,rating:4.6,sold:'412',img:'photo-1556910103-1c02745aae4d',cat:'Home & Living'},
+{name:'Area Rug 5x8 ft — Soft Pile',price:9499,old:12999,rating:4.5,sold:'188',img:'photo-1600166898405-da9535204843',cat:'Home & Living'},
+{name:'Cricket Bat — Kashmir Willow, Full Size',price:5499,old:7499,rating:4.5,sold:'704',img:'photo-1526401485004-46910ecc8e51',cat:'Sports'},
+{name:'Football — Size 5 Match Ball',price:1899,old:2699,rating:4.4,sold:'1,214',img:'photo-1574629810360-7efbbe195018',cat:'Sports'},
+{name:'Basketball — Indoor/Outdoor Grip',price:1699,old:2399,rating:4.3,sold:'836',img:'photo-1546519638-68e109498ffc',cat:'Sports'},
+{name:'Gym Gloves — Padded Grip, Pair',price:999,old:1499,rating:4.4,sold:'1,530',img:'photo-1558611848-73f7eb4001a1',cat:'Sports'},
+{name:'Skipping Rope — Speed Bearing',price:749,old:1099,rating:4.5,sold:'2,290',img:'photo-1592999605439-495d94a2a2e6',cat:'Sports'},
+{name:'Resistance Bands Set — 5 Levels',price:1499,old:2199,rating:4.6,sold:'1,680',img:'photo-1598289431512-b7453192b3d0',cat:'Sports'},
+{name:'Badminton Racket Pair — Carbon',price:2999,old:3999,rating:4.4,sold:'966',img:'photo-1626285433605-e4b3f9f2a2e6',cat:'Sports'},
+{name:'Steel Water Bottle 1L — Leak Proof',price:1299,old:1799,rating:4.7,sold:'2,780',img:'photo-1602143407151-7111542de6e8',cat:'Sports'},
+{name:'Adjustable Ankle Weights — 2kg Pair',price:2199,old:2999,rating:4.3,sold:'640',img:'photo-1583454110551-21f2fa2afe61',cat:'Sports'},
+{name:'Cycling Helmet — Ventilated',price:3499,old:4699,rating:4.5,sold:'418',img:'photo-1541625591432-9e5f9f4b1f0e',cat:'Sports'},
+{name:'Table Tennis Paddle Set — 2 Rackets',price:2399,old:3199,rating:4.4,sold:'712',img:'photo-1534158913092-8b0b5a6f0a1e',cat:'Sports'},
+{name:'Basmati Rice 5kg — Aged Super Kernel',price:2499,old:2999,rating:4.7,sold:'1,980',img:'photo-1586201375761-83865001e31c',cat:'Groceries'},
+{name:'Premium Tea Leaves 900g — Loose Black',price:1699,old:2199,rating:4.6,sold:'2,140',img:'photo-1571934811356-5cc061b6821f',cat:'Groceries'},
+{name:'Pure Honey 1kg — Unprocessed',price:1899,old:2499,rating:4.8,sold:'1,540',img:'photo-1587049352846-4a222e784d38',cat:'Groceries'},
+{name:'Whole Spices Box — 8 Varieties',price:1499,old:1899,rating:4.5,sold:'1,180',img:'photo-1596040033229-a9821ebd0585',cat:'Groceries'},
+{name:'Cooking Oil 5L Tin — Canola',price:3499,old:3999,rating:4.4,sold:'2,460',img:'photo-1615485500704-8e990f9900f7',cat:'Groceries'},
+{name:'Arabica Coffee Beans 500g — Fresh Roast',price:2899,old:3499,rating:4.7,sold:'640',img:'photo-1509042239860-f550ce710b93',cat:'Groceries'},
+{name:'Mixed Nuts 1kg — Roasted and Salted',price:3299,old:3999,rating:4.6,sold:'826',img:'photo-1599599810769-bcde5a160d32',cat:'Groceries'},
+{name:'Strawberry Jam 500g — Real Fruit',price:749,old:999,rating:4.4,sold:'1,320',img:'photo-1474979266404-7eaacbcd87c5',cat:'Groceries'},
+{name:'Butter Cookies Tin — 800g',price:1399,old:1799,rating:4.5,sold:'1,760',img:'photo-1558961363-fa8fdf82db35',cat:'Groceries'},
+{name:'Dark Chocolate Bar Pack — 70% Cocoa',price:1199,old:1599,rating:4.6,sold:'2,010',img:'photo-1549007994-cb92caebd54b',cat:'Groceries'},
+{name:'Ajrak Dates 1kg — Premium Sindh',price:2199,old:2799,rating:4.7,sold:'1,090',img:'photo-1596803244618-961a50a5a2e2',cat:'Groceries'},
+{name:'Red Lentils Daal Masoor 2kg',price:899,old:1199,rating:4.4,sold:'1,890',img:'photo-1586201375761-83865001e31c',cat:'Groceries'},
+{name:'Anti-theft Laptop Backpack — USB Port',price:4299,old:5999,rating:4.6,sold:'890',img:'photo-1571945153237-4929e783af4a',cat:'Bags'},
+{name:'Leather Wallet — RFID Blocking',price:1999,old:2799,rating:4.5,sold:'1,420',img:'photo-1627123423489-c2f4f4c5c4c4',cat:'Bags'},
+{name:'Duffel Travel Bag 40L — Waterproof',price:4999,old:6999,rating:4.5,sold:'560',img:'photo-1553062407-98eeb64c6a62',cat:'Bags'},
+{name:'Crossbody Sling Bag — Water Resistant',price:1699,old:2399,rating:4.3,sold:'1,340',img:'photo-1548036328-c9fa89d128fa',cat:'Bags'},
+{name:'School Backpack 20L — Kids',price:1899,old:2699,rating:4.4,sold:'1,780',img:'photo-1547949003-9792a18a2601',cat:'Bags'},
+{name:'Evening Clutch — Satin Gold Chain',price:2499,old:3499,rating:4.5,sold:'418',img:'photo-1584917865442-de89df76afd3',cat:'Bags'},
+{name:'Canvas Tote Bag — Daily Shopping',price:999,old:1499,rating:4.4,sold:'2,150',img:'photo-1591561954557-26941169b49e',cat:'Bags'},
+{name:'Luggage Trolley Bag 3-Piece Set',price:16999,old:21999,rating:4.6,sold:'186',img:'photo-1565026067654-1c9d4b1d1d1d',cat:'Bags'},
+{name:'Messenger Bag — Waxed Canvas',price:3499,old:4799,rating:4.4,sold:'482',img:'photo-1553062407-98eeb64c6a62',cat:'Bags'},
+{name:'Gym Duffel with Shoe Compartment',price:2999,old:3999,rating:4.5,sold:'920',img:'photo-1547949003-9792a18a2601',cat:'Bags'}];
 function rs(n){return 'Rs. '+n.toLocaleString('en-US')}
 function stars(r){var s='';for(var i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'☆';return s}
-function card(p,i,extra){
+function card(p,i){
   var off=Math.round((1-p.price/p.old)*100);
   var soldNum=parseInt(p.sold.replace(/,/g,''),10)||0;
   var best=soldNum>=1200?'<span class="best">BESTSELLER</span>':'';
   var fdel=p.price>=5000?'<span class="fdel">FREE DELIVERY</span>':'';
   var bar=p.flash?'<div class="soldbar"><i style="width:'+p.pct+'%"></i></div><div class="soldtxt">Sold: '+p.pct+'%</div>':'';
-  return '<article class="product'+(extra?' extra':'')+'" data-name="'+p.name.toLowerCase()+'">'+
-  '<div class="pimg"><img src="'+IMG(p.img)+'" alt="'+p.name+'" loading="lazy"><span class="off">-'+off+'%</span>'+best+fdel+
+  return '<article class="product" data-name="'+p.name.toLowerCase()+' '+p.cat.toLowerCase()+'">'+
+  '<div class="pimg"><img src="'+IMG(p.img)+'" alt="'+p.name+'" loading="lazy" onerror="this.onerror=null;this.src=\''+FB[p.cat]+'\'"><span class="off">-'+off+'%</span>'+best+fdel+'<span class="ctag">'+p.cat+'</span>'+
   '<button class="quick" onclick="addToCart('+i+',this)" aria-label="Quick add '+p.name+' to cart">+ Quick Add</button></div>'+
   '<div class="pbody"><div class="pname">'+p.name+'</div>'+
   '<div class="price">'+rs(p.price)+'<s class="old">'+rs(p.old)+'</s></div>'+
   '<div class="rate">'+stars(p.rating)+' <span>'+p.rating+' · '+p.sold+' sold</span></div>'+bar+
   '<button class="add" onclick="addToCart('+i+',this)">Add to Cart</button></div></article>'}
-document.getElementById('catGrid').innerHTML=CATS.map(function(c){return '<a class="cat" href="#flash"><img src="'+IMG(c[1])+'" alt="'+c[0]+' category" loading="lazy"><span>'+c[0]+'</span></a>'}).join('');
-document.getElementById('flashGrid').innerHTML=PRODUCTS.map(function(p,i){return p.flash?card(p,i,false):''}).join('');
-document.getElementById('productGrid').innerHTML=PRODUCTS.map(function(p,i){return p.flash?'':card(p,i,false)}).join('');
+document.getElementById('catGrid').innerHTML=CATS.map(function(c){return '<a class="cat" href="#products" data-cat="'+c[0]+'" data-fb="'+c[1]+'"><img src="'+IMG(c[1])+'" alt="'+c[0]+' category" loading="lazy"><span>'+c[0]+'</span></a>'}).join('');
+document.getElementById('flashGrid').innerHTML=PRODUCTS.map(function(p,i){return p.flash?card(p,i):''}).join('');
 /* Hero carousel: auto-rotate every 4s, dots + arrows, pause on hover */
 var slides=document.querySelectorAll('#slides .slide'),cur=0,timer=null;
 var dotsBox=document.getElementById('dots');
@@ -285,39 +382,52 @@ restart();
 /* Offers marquee (content duplicated once for a seamless loop) */
 var offers='<b>Free delivery</b> over Rs. 5,000 • <b>Flash Sale</b> up to 70% off • <b>Easy 7-day</b> returns • <b>COD available</b> nationwide • <b>New deals</b> every day • ';
 document.getElementById('mqTrack').innerHTML='<span>'+offers+'</span><span>'+offers+'</span>';
-/* Filter chips: fill the search box and reuse the existing live search */
-var CHIPS=['All','earbuds','watch','shoes','perfume','keyboard','jacket','camera','sofa','serum','speaker'];
+/* Category grid: tiles, top nav links and chips all filter the grid */
+var state={cat:'All',q:'',limit:24};
 var chipsBox=document.getElementById('chips');
-CHIPS.forEach(function(c,idx){var b=document.createElement('button');b.type='button';b.className='chip'+(idx===0?' on':'');b.textContent=c==='All'?'All':c.charAt(0).toUpperCase()+c.slice(1);
-b.addEventListener('click',function(){var inp=document.getElementById('searchInput');inp.value=c==='All'?'':c;inp.dispatchEvent(new Event('input'));inp.focus();
-chipsBox.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});b.classList.add('on')});
-chipsBox.appendChild(b)});
-/* Load More: hide the last 12 "Just For You" cards until revealed */
-var shownAll=false;
-var extras=document.querySelectorAll('#productGrid .product');
-var jfy=[];
-(function(){for(var i=0;i<PRODUCTS.length;i++)if(!PRODUCTS[i].flash)jfy.push(i)})();
-var extraFrom=jfy.length-12;
-extras.forEach(function(el,idx){if(idx>=extraFrom){el.classList.add('extra');el.style.display='none'}});
-var lmBtn=document.getElementById('loadMoreBtn');
-lmBtn.addEventListener('click',function(){
-  shownAll=true;
-  document.querySelectorAll('#productGrid .extra').forEach(function(el){el.style.display=''});
-  lmBtn.style.display='none';
-});
-/* Live search: matches all cards, reveals hidden ones while searching */
-document.getElementById('searchInput').addEventListener('input',function(){
-  var q=this.value.toLowerCase().trim(),any=false;
-  document.querySelectorAll('.product').forEach(function(el){
-    var match=!q||el.dataset.name.indexOf(q)>-1;
-    var hiddenExtra=el.classList.contains('extra')&&!shownAll;
-    var show=match&&(!hiddenExtra||q);
-    el.style.display=show?'':'none';
-    if(show)any=true;
+var CHIPS=['All'].concat(CATS.map(function(c){return c[0]}));
+CHIPS.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip'+(c==='All'?' on':'');b.textContent=c;
+b.addEventListener('click',function(){setFilter(c)});chipsBox.appendChild(b)});
+function setActiveChip(name){chipsBox.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x.textContent===name)})}
+function setFilter(cat){
+  state.cat=cat;state.q='';document.getElementById('searchInput').value='';
+  state.limit=cat==='All'?24:Infinity;
+  setActiveChip(cat);renderGrid();
+}
+document.querySelectorAll('.catnav a[data-cat]').forEach(function(a){a.addEventListener('click',function(){setFilter(a.getAttribute('data-cat'));document.getElementById('products').scrollIntoView({behavior:'smooth'})})});
+document.querySelectorAll('#catGrid .cat').forEach(function(a){a.addEventListener('click',function(){setFilter(a.getAttribute('data-cat'));document.getElementById('products').scrollIntoView({behavior:'smooth'})})});
+function filtered(){
+  var q=state.q.toLowerCase().trim();
+  var out=[];
+  PRODUCTS.forEach(function(p,i){
+    var matchCat=state.cat==='All'||p.cat===state.cat;
+    var matchQ=!q||(p.name+' '+p.cat).toLowerCase().indexOf(q)>-1;
+    if(matchCat&&matchQ)out.push(i);
   });
-  lmBtn.style.display=(q||shownAll)?'none':'block';
-  document.getElementById('noResults').style.display=any?'none':'block';
+  return out;
+}
+function renderGrid(){
+  var list=filtered(),q=state.q.toLowerCase().trim(),grid=document.getElementById('productGrid');
+  var showing=(state.cat==='All'&&!q)?list.slice(0,state.limit):list;
+  grid.innerHTML=showing.map(function(i){return card(PRODUCTS[i],i)}).join('');
+  var line;
+  if(q)line='Search "'+q+'" — '+list.length+' product'+(list.length===1?'':'s')+' found';
+  else if(state.cat!=='All')line=state.cat+' — '+list.length+' product'+(list.length===1?'':'s');
+  else line='Showing '+showing.length+' of '+PRODUCTS.length+' products';
+  document.getElementById('countLine').textContent=line;
+  document.getElementById('loadMoreBtn').style.display=(state.cat==='All'&&!q&&state.limit<list.length)?'block':'none';
+  document.getElementById('noResults').style.display=list.length?'none':'block';
+}
+var lmBtn=document.getElementById('loadMoreBtn');
+lmBtn.addEventListener('click',function(){state.limit+=24;renderGrid()});
+/* Live search: matches ALL products, resets category to All; clearing restores All */
+document.getElementById('searchInput').addEventListener('input',function(){
+  state.q=this.value;
+  if(state.q){state.cat='All';setActiveChip('All')}
+  state.limit=24;
+  renderGrid();
 });
+renderGrid();
 /* Countdown to midnight (Flash Sale + Deal of the Day share it) */
 function tick(){var now=new Date();var end=new Date(now);end.setHours(23,59,59,999);var d=Math.max(0,end-now);var h=Math.floor(d/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);var t=[h,m,s].map(function(x){return String(x).padStart(2,'0')}).join(':');document.getElementById('timer').textContent=t;document.getElementById('dealTimer').textContent=t}
 tick();setInterval(tick,1000);
