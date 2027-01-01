@@ -290,9 +290,10 @@ footer a:hover{color:#ffb37a;transform:translateX(4px)}
 </div></aside>
 <script>
 var IMG=function(id){return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w=600&q=80'};
-var CATS=[['Mobiles','photo-1511707171634-5f897ff02aa9'],['Fashion','photo-1521572163474-6864f9cf17ab'],['Electronics','photo-1505740420928-5e560c06d30e'],['Home & Living','photo-1534040385115-33dcb3acba5b'],['Beauty','photo-1596462502278-27bfdc403348'],['Sports','photo-1542291026-7eec264c27ff'],['Watches','photo-1524805444758-089113d48a6d'],['Groceries','photo-1508061253366-f7da158b6d46'],['Shoes','photo-1542291026-7eec264c27ff'],['Bags','photo-1548036328-c9fa89d128fa']];
-var FB={};CATS.forEach(function(c){FB[c[0]]=IMG(c[1])});
-/* 123 products. The 12 with featured:1 are the "Main Products" shown on first load. */
+/* Category tile photos: each one unique and NOT used by any product. */
+var CATS=[['Mobiles','photo-1601784551446-20c9e07cdbdb'],['Fashion','photo-1445205170230-053b83016050'],['Electronics','photo-1498049794561-7780e7231716'],['Home & Living','photo-1586023492125-27b2c045efd7'],['Beauty','photo-1522335789203-aabd1fc54bc9'],['Sports','photo-1461896836934-ffe607ba8211'],['Watches','photo-1509048191080-d2984bad6ae5'],['Groceries','photo-1573246123716-6b1782bfc499'],['Shoes','photo-1560343090-f0409e92791a'],['Bags','photo-1559563458-527698bf5298']];
+/* 123 products. Every product has its OWN unique photo — no image ID is used twice.
+   The 12 with featured:1 are the "Main Products" shown on first load. */
 var PRODUCTS=[
 {name:'Wireless Earbuds Pro with Charging Case',price:6499,old:8499,rating:4.6,sold:'1,203',pct:78,img:'photo-1590658268037-6bf12165a8df',cat:'Electronics',flash:1,featured:1},
 {name:'Smart Watch Fit — Heart Rate and SpO2',price:8999,old:12999,rating:4.4,sold:'864',pct:55,img:'photo-1546868871-7041f2a55e12',cat:'Watches',flash:1,featured:1},
@@ -308,7 +309,7 @@ var PRODUCTS=[
 {name:'Makeup Palette Set — 35 Shades',price:1749,old:2499,rating:4.8,sold:'2,360',img:'photo-1596462502278-27bfdc403348',cat:'Beauty',featured:1},
 {name:'Electric Kettle 1.7L — Stainless Steel',price:2219,old:2999,rating:4.3,sold:'780',img:'photo-1594213114663-d94db9b17125',cat:'Home & Living'},
 {name:'Laptop Backpack 25L — Water Resistant',price:2679,old:3999,rating:4.3,sold:'1,005',img:'photo-1553062407-98eeb64c6a62',cat:'Bags',featured:1},
-{name:'LED Desk Lamp — Adjustable Arm',price:1949,old:2399,rating:4.1,sold:'356',img:'photo-1534040385115-33dcb3acba5b',cat:'Home & Living'},
+{name:'LED Desk Lamp — Adjustable Arm',price:1949,old:2399,rating:4.1,sold:'356',img:'photo-1507473885765-e6ed057f782c',cat:'Home & Living'},
 {name:'Air Fryer 4L — Digital Touch Panel',price:10949,old:14999,rating:4.7,sold:'990',img:'photo-1626074353765-517a681e40be',cat:'Home & Living'},
 {name:'Yoga Mat 6mm — Anti-Slip with Strap',price:1549,old:2499,rating:4.5,sold:'2,044',img:'photo-1601925260368-ae2f83cf8b7f',cat:'Sports',featured:1},
 {name:'Premium Dry Fruits Basket 1kg',price:3449,old:3999,rating:4.6,sold:'512',img:'photo-1508061253366-f7da158b6d46',cat:'Groceries'},
@@ -406,17 +407,17 @@ var PRODUCTS=[
 {name:'Butter Cookies Tin — 800g',price:1399,old:1799,rating:4.5,sold:'1,760',img:'photo-1558961363-fa8fdf82db35',cat:'Groceries'},
 {name:'Dark Chocolate Bar Pack — 70% Cocoa',price:1199,old:1599,rating:4.6,sold:'2,010',img:'photo-1549007994-cb92caebd54b',cat:'Groceries'},
 {name:'Ajrak Dates 1kg — Premium Sindh',price:2199,old:2799,rating:4.7,sold:'1,090',img:'photo-1596803244618-961a50a5a2e2',cat:'Groceries'},
-{name:'Red Lentils Daal Masoor 2kg',price:899,old:1199,rating:4.4,sold:'1,890',img:'photo-1586201375761-83865001e31c',cat:'Groceries'},
+{name:'Red Lentils Daal Masoor 2kg',price:899,old:1199,rating:4.4,sold:'1,890',img:'photo-1585937421612-70a008356fbe',cat:'Groceries'},
 {name:'Anti-theft Laptop Backpack — USB Port',price:4299,old:5999,rating:4.6,sold:'890',img:'photo-1571945153237-4929e783af4a',cat:'Bags'},
 {name:'Leather Wallet — RFID Blocking',price:1999,old:2799,rating:4.5,sold:'1,420',img:'photo-1627123423489-c2f4f4c5c4c4',cat:'Bags'},
-{name:'Duffel Travel Bag 40L — Waterproof',price:4999,old:6999,rating:4.5,sold:'560',img:'photo-1553062407-98eeb64c6a62',cat:'Bags'},
+{name:'Duffel Travel Bag 40L — Waterproof',price:4999,old:6999,rating:4.5,sold:'560',img:'photo-1590874103328-eac38a683ce7',cat:'Bags'},
 {name:'Crossbody Sling Bag — Water Resistant',price:1699,old:2399,rating:4.3,sold:'1,340',img:'photo-1548036328-c9fa89d128fa',cat:'Bags'},
 {name:'School Backpack 20L — Kids',price:1899,old:2699,rating:4.4,sold:'1,780',img:'photo-1547949003-9792a18a2601',cat:'Bags'},
-{name:'Evening Clutch — Satin Gold Chain',price:2499,old:3499,rating:4.5,sold:'418',img:'photo-1584917865442-de89df76afd3',cat:'Bags'},
+{name:'Evening Clutch — Satin Gold Chain',price:2499,old:3499,rating:4.5,sold:'418',img:'photo-1566150905458-1bf1fc113f0d',cat:'Bags'},
 {name:'Canvas Tote Bag — Daily Shopping',price:999,old:1499,rating:4.4,sold:'2,150',img:'photo-1591561954557-26941169b49e',cat:'Bags'},
 {name:'Luggage Trolley Bag 3-Piece Set',price:16999,old:21999,rating:4.6,sold:'186',img:'photo-1565026067654-1c9d4b1d1d1d',cat:'Bags'},
-{name:'Messenger Bag — Waxed Canvas',price:3499,old:4799,rating:4.4,sold:'482',img:'photo-1553062407-98eeb64c6a62',cat:'Bags'},
-{name:'Gym Duffel with Shoe Compartment',price:2999,old:3999,rating:4.5,sold:'920',img:'photo-1547949003-9792a18a2601',cat:'Bags'}];
+{name:'Messenger Bag — Waxed Canvas',price:3499,old:4799,rating:4.4,sold:'482',img:'photo-1590739225287-bd31519780d3',cat:'Bags'},
+{name:'Gym Duffel with Shoe Compartment',price:2999,old:3999,rating:4.5,sold:'920',img:'photo-1546483875-ad9014c88eba',cat:'Bags'}];
 function rs(n){return 'Rs. '+n.toLocaleString('en-US')}
 function stars(r){var s='';for(var i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'☆';return s}
 function card(p,i){
@@ -426,13 +427,13 @@ function card(p,i){
   var fdel=p.price>=5000?'<span class="fdel">FREE DELIVERY</span>':'';
   var bar=p.flash?'<div class="soldbar"><i style="width:'+p.pct+'%"></i></div><div class="soldtxt">Sold: '+p.pct+'%</div>':'';
   return '<article class="product stag" data-name="'+p.name.toLowerCase()+' '+p.cat.toLowerCase()+'">'+
-  '<div class="pimg"><img src="'+IMG(p.img)+'" alt="'+p.name+'" loading="lazy" onerror="this.onerror=null;this.src=\''+FB[p.cat]+'\'"><span class="off">-'+off+'%</span>'+best+fdel+'<span class="ctag">'+p.cat+'</span>'+
+  '<div class="pimg"><img src="'+IMG(p.img)+'" alt="'+p.name+'" loading="lazy"><span class="off">-'+off+'%</span>'+best+fdel+'<span class="ctag">'+p.cat+'</span>'+
   '<button class="quick" onclick="addToCart('+i+',this)" aria-label="Quick add '+p.name+' to cart">+ Quick Add</button></div>'+
   '<div class="pbody"><div class="pname">'+p.name+'</div>'+
   '<div class="price">'+rs(p.price)+'<s class="old">'+rs(p.old)+'</s></div>'+
   '<div class="rate">'+stars(p.rating)+' <span>'+p.rating+' · '+p.sold+' sold</span></div>'+bar+
   '<button class="add" onclick="addToCart('+i+',this)">Add to Cart</button></div></article>'}
-document.getElementById('catGrid').innerHTML=CATS.map(function(c){return '<a class="cat" href="#products" data-cat="'+c[0]+'" data-fb="'+c[1]+'"><img src="'+IMG(c[1])+'" alt="'+c[0]+' category" loading="lazy"><span>'+c[0]+'</span></a>'}).join('');
+document.getElementById('catGrid').innerHTML=CATS.map(function(c){return '<a class="cat" href="#products" data-cat="'+c[0]+'"><img src="'+IMG(c[1])+'" alt="'+c[0]+' category" loading="lazy"><span>'+c[0]+'</span></a>'}).join('');
 document.getElementById('flashGrid').innerHTML=PRODUCTS.map(function(p,i){return p.flash?card(p,i):''}).join('');
 /* Hero carousel: auto-rotate every 4s, dots + arrows, pause on hover */
 var slides=document.querySelectorAll('#slides .slide'),cur=0,timer=null;
